@@ -28,5 +28,5 @@ app.use(notFoundHandleer);
 app.use(errorHandle);
 
 app.listen(3000, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log(`Server is running on port 3000`);
 });
