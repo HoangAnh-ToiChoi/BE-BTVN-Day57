@@ -16,6 +16,7 @@ function backupDb() {
         `-u${process.env.DB_USER}`,
         `-p${process.env.DB_PASS}`,
         `-P${process.env.DB_PORT || 3306}`,
+        ...(process.env.DB_SSL === "true" ? ["--ssl-mode=REQUIRED"] : []),
         `${process.env.DB_NAME}`,
     ]);
 
