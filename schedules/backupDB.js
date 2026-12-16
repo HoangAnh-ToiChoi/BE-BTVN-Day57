@@ -12,9 +12,10 @@ function backupDb() {
     const outputStream = fs.createWriteStream(outputFile);
 
     const mysqlDump = spawn("mysqldump", [
+        `-h${process.env.DB_HOST}`,
         `-u${process.env.DB_USER}`,
         `-p${process.env.DB_PASS}`,
-        `-P3306`,
+        `-P${process.env.DB_PORT || 3306}`,
         `${process.env.DB_NAME}`,
     ]);
 
